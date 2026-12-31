@@ -128,6 +128,9 @@ const DailyDevotional = () => {
   const legacyId = params.get("id");
   const requestedId = routeId ?? null;
   const [current, setCurrent] = useState<Devotional | null>(null);
+  // Cached text can render immediately, but audio must belong to a live row
+  // confirmed by this fetch (cached recordings may have been unpublished).
+  const [verifiedAudioId, setVerifiedAudioId] = useState<string | null>(null);
   const [recent, setRecent] = useState<DevotionalCardData[]>([]);
   const [prev, setPrev] = useState<NavItem | null>(null);
   const [next, setNext] = useState<NavItem | null>(null);
@@ -147,6 +150,7 @@ const DailyDevotional = () => {
     (async () => {
       setLoading(true);
       setFailed(false);
+      setVerifiedAudioId(null);
       const today = localToday();
 
       // 1) Show cached content immediately for snappy + offline-friendly UX
@@ -186,7 +190,7 @@ const DailyDevotional = () => {
             }
             cacheDevotionalById(data.id, data);
           }
-          resolved = data ?? cachedCurrent ?? null;
+          resolved = data;
         } else {
           const { data, error } = await base()
             .order("publish_date", { ascending: false })
@@ -194,10 +198,13 @@ const DailyDevotional = () => {
             .maybeSingle();
           if (error) throw error;
           if (data) cacheCurrentDevotional(data);
-          resolved = (data as Devotional) ?? cachedCurrent ?? null;
+          resolved = (data as Devotional) ?? null;
         }
 
-        if (!cancelled) setCurrent(resolved);
+        if (!cancelled) {
+          setCurrent(resolved);
+          setVerifiedAudioId(resolved?.id ?? null);
+        }
 
         // Previous / next within live, non-future content only.
         if (resolved) {
@@ -501,13 +508,14 @@ const DailyDevotional = () => {
                     Scripture → Reflection → Prayer is never interrupted. */}
                 <div className="pt-6">
                   <AudioNarration
+                    key={current.id}
                     title={current.title}
                     scripture={scriptureText || current.scripture_reference}
                     body={current.body}
                     declaration={current.decree_and_declare || current.declaration}
-                    audioUrl={current.audio_url}
-                    audioMaleUrl={current.audio_male_url}
-                    audioFemaleUrl={current.audio_female_url}
+                    audioUrl={verifiedAudioId === current.id ? current.audio_url : null}
+                    audioMaleUrl={verifiedAudioId === current.id ? current.audio_male_url : null}
+                    audioFemaleUrl={verifiedAudioId === current.id ? current.audio_female_url : null}
                     defaultVoice={current.audio_default_voice}
                     devotionalId={current.id}
                     devotionalSlug={current.slug}
