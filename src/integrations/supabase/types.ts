@@ -24,6 +24,7 @@ export type Database = {
           subject: string | null
           type: Database["public"]["Enums"]["contact_message_type"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -55,6 +56,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_info?: Json | null
@@ -112,6 +114,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           audio_default_voice?: string | null
           audio_duration_seconds_female?: number | null
@@ -193,6 +196,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -225,6 +229,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -253,6 +258,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -276,6 +282,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           devotional_id: string
@@ -305,6 +312,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           group_id: string
           id?: string
@@ -337,6 +345,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -368,6 +377,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_seconds: number
@@ -409,6 +419,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -447,6 +458,7 @@ export type Database = {
           plan_slug: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           devotional_id: string
@@ -489,6 +501,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answered_at?: string | null
           answered_note?: string | null
@@ -546,6 +559,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -580,6 +594,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -607,6 +622,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_key: string
           created_at?: string
@@ -637,6 +653,7 @@ export type Database = {
           new_series: string | null
           old_series: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           devotional_id: string
@@ -682,6 +699,7 @@ export type Database = {
           updated_at: string
           x_post: string | null
         }
+        ComputedFields: never
         Insert: {
           canva_cta?: string | null
           canva_excerpt?: string | null
@@ -760,6 +778,7 @@ export type Database = {
           organization: string | null
           topic: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -792,6 +811,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -823,6 +843,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -862,6 +883,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           created_at?: string
@@ -887,6 +909,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -913,6 +936,7 @@ export type Database = {
           user_id: string
           verse_text: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -950,12 +974,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      archive_stale_devotionals: { Args: never; Returns: number }
+      archive_stale_devotionals: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -981,7 +1011,10 @@ export type Database = {
         }
         Returns: number
       }
-      promote_scheduled_devotionals: { Args: never; Returns: undefined }
+      promote_scheduled_devotionals: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
